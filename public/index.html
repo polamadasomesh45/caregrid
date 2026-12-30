@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hospital Navigation · Caregrid</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-role="visitor">
+  <header><div class="wrap"><div class="brand"><img src="/mark.svg" alt="">Caregrid</div>
+    <div id="tools" hidden><button id="refresh">Refresh</button><button id="logout">Sign out</button></div>
+  </div></header>
+  <main class="wrap">
+    <div id="entry">
+      <div class="login">
+        <img src="/hospital.svg" alt="" class="art">
+        <div class="credentials">
+          <h1>Hospital Navigation</h1>
+          <p>Sign in as a patient, visitor or general user to find your way around the hospital.</p>
+          <form id="signin">
+            <label>Username<input name="username" autocomplete="username" required maxlength="64"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+            <button class="primary">Sign in <span aria-hidden="true">→</span></button>
+            <div id="feedback" role="alert"></div>
+          </form>
+          <div class="switch">Hospital management? <a href="/equipment.html">Equipment Monitoring</a></div>
+        </div>
+      </div>
+    </div>
+    <div id="portal" hidden>
+      <h1>Hospital Navigation</h1>
+      <nav aria-label="Management" hidden></nav>
+      <div id="notice" role="status"></div>
+      <div id="view"></div>
+    </div>
+  </main>
+  <footer>Caregrid · Educational demonstration with fictional hospital data</footer>
+</body>
+</html>

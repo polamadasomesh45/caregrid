@@ -1,0 +1,6 @@
+.env*
+!.env.example
+.local-data.json*
+.vercel/
+node_modules/
+.DS_Store

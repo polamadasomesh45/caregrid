@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+import {strict as assert} from 'node:assert';
+import {instance} from '../server/wasm.js';
+const bytes = readFileSync(process.argv[2] || 'server/core.wasm');
+const {c, text} = instance(new WebAssembly.Module(bytes));
+assert.equal(c.init(0, Date.now()), 1);
+assert.equal(c.stock(), 63);
+assert.equal(text(c.room(0)), 'Main Entrance');
+assert.equal(text(c.message(0)), 'CAREGRID demonstration data initialized');
+assert.ok(c.snapshot() + c.max_size() < 1024 * 1024);
+console.log('CAREGRID WebAssembly verified.');

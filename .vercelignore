@@ -1,0 +1,4 @@
+.local-data.json*
+.env*
+tests/
+README.md

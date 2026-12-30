@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Equipment Monitoring · Caregrid</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-role="management">
+  <header><div class="wrap"><div class="brand"><img src="/mark.svg" alt="">Caregrid</div>
+    <div id="tools" hidden><button id="refresh">Refresh</button><button id="logout">Sign out</button></div>
+  </div></header>
+  <main class="wrap">
+    <div id="entry">
+      <div class="login">
+        <img src="/monitor.svg" alt="" class="art">
+        <div class="credentials">
+          <h1>Equipment Monitoring</h1>
+          <p>Hospital management only. Sign in to monitor equipment and allocate requests.</p>
+          <form id="signin">
+            <label>Username<input name="username" autocomplete="username" required maxlength="64"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+            <button class="primary">Sign in <span aria-hidden="true">→</span></button>
+            <div id="feedback" role="alert"></div>
+          </form>
+          <div class="switch">Patient or visitor? <a href="/">Hospital Navigation</a></div>
+        </div>
+      </div>
+    </div>
+    <div id="portal" hidden>
+      <h1>Equipment Monitoring</h1>
+      <nav aria-label="Management" hidden></nav>
+      <div id="notice" role="status"></div>
+      <div id="view"></div>
+    </div>
+  </main>
+  <footer>Caregrid · Educational demonstration with fictional hospital data</footer>
+</body>
+</html>
